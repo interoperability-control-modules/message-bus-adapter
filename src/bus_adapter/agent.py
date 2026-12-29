@@ -32,7 +32,7 @@ from uuid import UUID
 
 from pydantic import ValidationError
 
-from importlib.metadata import distribution, PackageNotFoundError
+from importlib.metadata import distribution, PackageNotFoundError, version as distribution_version
 try:
     distribution('volttron-core')
     from volttron.client import Agent
@@ -55,7 +55,10 @@ from protocol_proxy.proxy import ProtocolProxy
 from .config import MessageBusAdapterConfig
 
 _log = logging.getLogger(__name__)
-__version__ = '2.0.0rc0'
+try:
+    __version__ = distribution_version('interop-cm-message-bus-adapter')
+except PackageNotFoundError:
+    __version__ = '0+unknown'
 
 DEFAULT_TOPIC_DELIMITER = '/'
 
