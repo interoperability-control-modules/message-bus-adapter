@@ -3,8 +3,8 @@ requires = ["poetry-core>=2.0.0"]
 build-backend = "poetry.core.masonry.api"
 
 [project]
-name = "volttron-message-bus-adapter"
-version = "2.0.0rc0"
+name = "interop-cm-message-bus-adapter"
+version = "1.0.0"
 description = "The VOLTTRON Message Bus Adapter Agent relays data between VOLTTRON and a foreign message bus."
 authors = [{name = "The VOLTTRON Development Team", email = "volttron@pnnl.gov"}]
 license = "Apache-2.0"
@@ -21,12 +21,12 @@ dependencies = [
     "volttron-core>=2.0.0rc30",
     "protocol-proxy>=2.0.0rc2",
     "pydantic>=2.0,<3.0",
-    "icm-lib-transforms>=0.1.0",
-    "icm-lib-resources[volttron]>=0.1.0",
+    "interop-cm-lib-transforms>=1.0.0",
+    "interop-cm-lib-resources[volttron]>=1.0.0",
 ]
 
 [project.scripts]
-volttron-message-bus-adapter = "bus_adapter.agent:main"
+interop-cm-message-bus-adapter = "bus_adapter.agent:main"
 
 [project.urls]
 Repository = "https://github.com/interoperability-control-modules/message-bus-adapter"

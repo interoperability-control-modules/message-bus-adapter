@@ -414,3 +414,8 @@ def test_a_remote_topic_without_a_resource_yet_is_tried_again(adapter):
     assert not adapter.vip.pubsub.subscribe.called and adapter.core.spawn_later.call_args.args[0] == 10
     adapter.core.spawn_later.call_args.args[1]()          # now known: subscribed
     assert adapter.vip.pubsub.subscribe.called and (peer.proxy_id, 'openfmb/x/y/z') in adapter._remote_subscriptions
+
+
+def test_the_agent_reports_the_installed_distribution_version():
+    from importlib.metadata import version
+    assert agent_module.__version__ == version('interop-cm-message-bus-adapter')

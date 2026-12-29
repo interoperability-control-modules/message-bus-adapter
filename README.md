@@ -12,7 +12,7 @@ transformed before being republished on VOLTTRON, and vice versa.
 - `protocol-proxy` >= 2.0.0rc1 plus the plugin for the bus type
   (`protocol_proxy.protocol.mqtt` or `protocol_proxy.protocol.nats`)
 - the interoperability service running as `platform.presentation`
-- `icm-lib-resources` with its `openfmb` extra (the `protobuf` runtime) when any alias declares
+- `interop-cm-lib-resources` with its `openfmb` extra (the `protobuf` runtime) when any alias declares
   `"encoding": "protobuf"`
 
 ## How it meets the platform
