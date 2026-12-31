@@ -1,16 +1,16 @@
 """The interoperability service's end-to-end matrix with the Message Bus Adapter carrying the OpenFMB paths.
 
-``interoperability.testing`` (the service's ``e2e`` extra) runs the matrix in ``bus`` mode: OpenFMB on the VOLTTRON
+``presentation_service.testing`` (the service's ``e2e`` extra) runs the matrix in ``bus`` mode: OpenFMB on the VOLTTRON
 bus, this adapter relaying between the (mocked) broker and the local bus, the Resource Bridge translating. The service
 runs in-process and the Modbus, DNP3 and 2030.5 interfaces run in both roles through real proxies; VOLTTRON's bus is
 stubbed. One test per path. Skipped when the service or the driver stack is not installed. About a minute.
 """
 import pytest
 
-pytest.importorskip('interoperability.testing.paths')
+pytest.importorskip('presentation_service.testing.paths')
 
-from interoperability.testing.naming import bridge_name              # noqa: E402
-from interoperability.testing.paths import MatrixOptions, matrix_paths  # noqa: E402
+from presentation_service.testing.naming import bridge_name              # noqa: E402
+from presentation_service.testing.paths import MatrixOptions, matrix_paths  # noqa: E402
 
 
 @pytest.fixture(scope='module')
